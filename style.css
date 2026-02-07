@@ -1,0 +1,207 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    background-size: cover;
+    font-family: sans-serif;
+}
+
+/* Envelope */
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+}
+
+#envelope {
+    width: 200px;
+}
+
+/* Letter */
+#letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-window {
+    width: 800px;
+    aspect-ratio: 3 / 2;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding-top: 180px;
+    text-align: center;
+    transition: background-color 0.2s linear;
+}
+
+#cat {
+    display: block;
+    /* ensure it's a block element */
+    max-width: 90%;
+    /* fit width inside window */
+    max-height: 60%;
+    /* fit height inside window */
+    margin: 0 auto;
+    /* center horizontally */
+    object-fit: contain;
+    /* scale image without distortion */
+    position: relative;
+    /* ensure it stays inside the window */
+    top: 20px;
+    /* adjust vertical position if needed */
+}
+
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.btn {
+    width: 120px;
+    cursor: pointer;
+    user-select: none;
+}
+
+#yes {
+    z-index: 2;
+}
+
+#no {
+    position: relative;
+    z-index: 1;
+}
+
+#final-text {
+    display: none;
+    font-size: 26px;
+    background: rgba(255, 240, 240, 0.6);
+    padding: 10px 20px;
+    border-radius: 12px;
+}
+
+/* Smooth rainbow transition */
+.letter-window {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* adjust to center vertically if needed */
+    width: 800px;
+    aspect-ratio: 3 / 2;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding-top: 180px;
+    text-align: center;
+    transition: background-color 0.2s linear;
+    position: relative;
+}
+
+/* Floating hearts */
+#hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Mobile safety */
+@media (max-width: 600px) {
+    .letter-window {
+        width: 95vw;
+    }
+
+    .btn {
+        width: 90px;
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+        /* how high it bounces */
+    }
+}
+
+.bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+/* Envelope shake */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-5px);
+    }
+
+    40% {
+        transform: translateX(5px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+/* Letter bounce (already exists) */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
